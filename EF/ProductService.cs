@@ -15,7 +15,7 @@ namespace CRUD_EF_Utility.Services
         }
 
         // CREATE - Добавление продукта
-        public async Task<Product> CreateProductAsync(string Name, decimal? Price, string? description = null)
+        public async Task<Product> CreateProductAsync(string Name, decimal? Price)
         {
             var Product = new Product
             {
@@ -44,7 +44,7 @@ namespace CRUD_EF_Utility.Services
         }
 
         // UPDATE - Обновление продукта
-        public async Task<bool> UpdateProductAsync(int Id, string? Name = null, decimal? Price = null, string? description = null)
+        public async Task<bool> UpdateProductAsync(int Id, string? Name = null, decimal? Price = null)
         {
             var Product = await _context.Products.FindAsync(Id);
             if (Product == null)
