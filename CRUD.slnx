@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="crud/ADO.csproj" />
+  <Project Path="EF/EF.csproj" Id="6b1fcb2f-d958-409f-a6db-0daacdd681ab" />
+  <Project Path="Колекции/Колекции.csproj" Id="036c0e04-3b01-4108-a09a-9f16094c633f" />
+  <Project Path="Проценты/Проценты.csproj" Id="79ca95be-93de-4fca-a91f-5907cebf9f6d" />
+  <Project Path="Прямоугольник/Прямоугольник.csproj" Id="cb4432d9-428f-4591-aa97-8ef067061c5c" />
+  <Project Path="Ромб/Ромб.csproj" Id="910af1c2-3a48-4aaf-ac33-86ee7fdc702c" />
+</Solution>
