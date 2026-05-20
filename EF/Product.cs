@@ -18,11 +18,7 @@ namespace CRUD_EF_Utility.Models
         [Column(TypeName = "decimal(18,2)")]
         public decimal? Price { get; set; }
 
-        [MaxLength(500)]
-        public string? Description { get; set; }
-
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-
-        public DateTime? UpdatedAt { get; set; }
+        
+        
     }
 }

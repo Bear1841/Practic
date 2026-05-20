@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
 using CRUD_EF_Utility.Data;
 using CRUD_EF_Utility.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace CRUD_EF_Utility.Services
 {
@@ -14,19 +15,18 @@ namespace CRUD_EF_Utility.Services
         }
 
         // CREATE - Добавление продукта
-        public async Task<Product> CreateProductAsync(string name, decimal? price, string? description = null)
+        public async Task<Product> CreateProductAsync(string Name, decimal? Price, string? description = null)
         {
-            var product = new Product
+            var Product = new Product
             {
-                Name = name,
-                Price = price,
-                Description = description,
-                CreatedAt = DateTime.Now
+                Name = Name,
+                Price = Price,
+                
             };
 
-            await _context.Products.AddAsync(product);
+            await _context.Products.AddAsync(Product);
             await _context.SaveChangesAsync();
-            return product;
+            return Product;
         }
 
         // READ - Получить все продукты
@@ -38,38 +38,37 @@ namespace CRUD_EF_Utility.Services
         }
 
         // READ - Получить продукт по ID
-        public async Task<Product?> GetProductByIdAsync(int id)
+        public async Task<Product?> GetProductByIdAsync(int Id)
         {
-            return await _context.Products.FindAsync(id);
+            return await _context.Products.FindAsync(Id);
         }
 
         // UPDATE - Обновление продукта
-        public async Task<bool> UpdateProductAsync(int id, string? name = null, decimal? price = null, string? description = null)
+        public async Task<bool> UpdateProductAsync(int Id, string? Name = null, decimal? Price = null, string? description = null)
         {
-            var product = await _context.Products.FindAsync(id);
-            if (product == null)
+            var Product = await _context.Products.FindAsync(Id);
+            if (Product == null)
                 return false;
 
-            if (name != null)
-                product.Name = name;
-            if (price.HasValue)
-                product.Price = price;
-            if (description != null)
-                product.Description = description;
+            if (Name != null)
+                Product.Name = Name;
+            if (Price.HasValue)
+                Product.Price = Price;
+           
 
-            product.UpdatedAt = DateTime.Now;
+            
             await _context.SaveChangesAsync();
             return true;
         }
 
         // DELETE - Удаление продукта
-        public async Task<bool> DeleteProductAsync(int id)
+        public async Task<bool> DeleteProductAsync(int Id)
         {
-            var product = await _context.Products.FindAsync(id);
-            if (product == null)
+            var Product = await _context.Products.FindAsync(Id);
+            if (Product == null)
                 return false;
 
-            _context.Products.Remove(product);
+            _context.Products.Remove(Product);
             await _context.SaveChangesAsync();
             return true;
         }
